@@ -2,16 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>75 Steady</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter Font -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>75 Steady — Personal Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
@@ -24,10 +23,8 @@
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Hide scrollbar for clean mobile filter pills */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    /* Smooth slide-up for toast notifications */
     @keyframes slideUp {
       from { transform: translate(-50%, 16px); opacity: 0; }
       to { transform: translate(-50%, 0); opacity: 1; }
@@ -35,155 +32,162 @@
     .toast-anim { animation: slideUp 0.2s ease-out forwards; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors">
 
   <!-- App Container (mobile-first centered column) -->
   <div class="w-full max-w-md mx-auto flex-1 flex flex-col pb-24">
 
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-20 bg-slate-50/90 backdrop-blur border-b border-slate-200 px-4 pt-4 pb-3">
+    <header class="sticky top-0 z-20 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 pt-4 pb-3">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-tight">75 Steady</h1>
-          <p id="header-day-label" class="text-xs font-medium text-slate-500">Day 1 of 75</p>
+          <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-tight">75 Steady</h1>
+          <p id="header-day-label" class="text-xs font-medium text-slate-500 dark:text-slate-400">Day 1 of 75</p>
         </div>
-        <!-- Date Switcher -->
-        <div class="flex items-center bg-white border border-slate-200 rounded-xl shadow-sm p-1 gap-1">
-          <button id="btn-prev-day" class="p-1.5 rounded-lg hover:bg-slate-100 active:bg-slate-200 text-slate-600" aria-label="Previous day">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        <div class="flex items-center gap-1.5">
+          <!-- Theme Toggle -->
+          <button id="btn-theme-toggle" class="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle dark mode">
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           </button>
-          <button id="btn-today" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-emerald-700 hover:bg-emerald-50">
-            Today
-          </button>
-          <button id="btn-next-day" class="p-1.5 rounded-lg hover:bg-slate-100 active:bg-slate-200 text-slate-600" aria-label="Next day">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-          </button>
+          <!-- Date Switcher -->
+          <div class="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm p-1 gap-1">
+            <button id="btn-prev-day" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Previous day">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button id="btn-today" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50">
+              Today
+            </button>
+            <button id="btn-next-day" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Next day">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
       </div>
 
       <!-- Daily Progress Bar (shown on Today tab) -->
       <div id="header-progress-wrap" class="mt-3">
         <div class="flex items-center justify-between text-xs mb-1">
-          <span id="header-date-pretty" class="font-medium text-slate-600">Sunday, 20 Dec</span>
-          <span id="header-pillar-count" class="font-semibold text-emerald-700">0 / 5 done</span>
+          <span id="header-date-pretty" class="font-medium text-slate-600 dark:text-slate-400">Today</span>
+          <span id="header-pillar-count" class="font-semibold text-emerald-700 dark:text-emerald-400">0 / 5 done</span>
         </div>
-        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
           <div id="header-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
         </div>
       </div>
     </header>
 
     <!-- Two-day gap warning banner -->
-    <div id="gap-warning" class="hidden mx-4 mt-3 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2">
-      <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
-      <span><strong>Never miss two days in a row:</strong> Yesterday was empty. Even a 15-min stretch or a glass of water keeps your momentum alive today.</span>
+    <div id="gap-warning" class="hidden mx-4 mt-3 px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs flex items-start gap-2">
+      <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+      <p><strong>Never miss two days in a row:</strong> Yesterday was empty. Even a 15-min stretch or a glass of water keeps the momentum alive today.</p>
     </div>
 
-    <!-- MAIN CONTENT VIEWS -->
-    <main class="px-4 pt-4 space-y-3.5 flex-1">
+    <!-- Main View Container -->
+    <main class="flex-1 px-4 pt-4">
 
       <!-- ==================== TAB 1: TODAY ==================== -->
       <section id="view-today" class="space-y-3.5">
 
         <!-- 1. Movement Card -->
-        <div id="card-movement" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm transition-colors">
+        <div id="card-movement" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm transition-colors">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3">
-              <button id="toggle-movement" class="mt-0.5 w-7 h-7 rounded-lg border-2 border-slate-300 flex items-center justify-center shrink-0 transition-colors" aria-label="Toggle movement complete">
+              <button id="toggle-movement" class="mt-0.5 w-7 h-7 rounded-lg border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center shrink-0 transition-colors" aria-label="Toggle movement complete">
                 <svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
               </button>
               <div>
-                <h2 class="font-semibold text-slate-900 text-sm">Movement (30 min)</h2>
-                <p id="movement-subtitle" class="text-xs text-slate-500 mt-0.5">Walk, bodyweight circuit, or 15m low-energy stretch.</p>
-                <div id="selected-workout-badge" class="hidden mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-200">
+                <h2 class="font-semibold text-slate-900 dark:text-slate-100 text-sm">Movement (30 min)</h2>
+                <p id="movement-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Walk, bodyweight circuit, or 15m low-energy stretch.</p>
+                <div id="selected-workout-badge" class="hidden mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-medium border border-emerald-200 dark:border-emerald-800">
                   <span id="selected-workout-name"></span>
-                  <button id="clear-workout-btn" class="text-emerald-600 hover:text-emerald-900 ml-0.5" aria-label="Clear workout">&times;</button>
+                  <button id="clear-workout-btn" class="text-emerald-600 dark:text-emerald-400 hover:text-emerald-900 ml-0.5" aria-label="Clear workout">&times;</button>
                 </div>
               </div>
             </div>
-            <button id="btn-open-workouts" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-xs font-semibold text-slate-700 transition-colors">
+            <button id="btn-open-workouts" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
               Pick
             </button>
           </div>
         </div>
 
         <!-- 2. Water Card -->
-        <div id="card-water" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm transition-colors">
+        <div id="card-water" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm transition-colors">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2.5">
-              <div id="water-dot" class="w-7 h-7 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+              <div id="water-dot" class="w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
               </div>
               <div>
-                <h2 class="font-semibold text-slate-900 text-sm">Water</h2>
-                <p class="text-xs text-slate-500"><span id="water-value" class="font-semibold text-slate-800">0</span> / <span id="water-target-label">2500</span> ml</p>
+                <h2 class="font-semibold text-slate-900 dark:text-slate-100 text-sm">Water</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400"><span id="water-value" class="font-semibold text-slate-800 dark:text-slate-200">0</span> / <span id="water-target-label">2500</span> ml</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5">
-              <button id="btn-water-minus" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-xs font-semibold text-slate-700">-250</button>
+              <button id="btn-water-minus" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">-250</button>
               <button id="btn-water-plus" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-xs font-semibold text-white shadow-sm">+500ml</button>
             </div>
           </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
             <div id="water-bar" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
         </div>
 
         <!-- 3. Protein Anchor Card -->
-        <div id="card-protein" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm transition-colors">
+        <div id="card-protein" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm transition-colors">
           <div class="flex items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2.5">
-              <div id="protein-dot" class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <div id="protein-dot" class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
               </div>
               <div>
-                <h2 class="font-semibold text-slate-900 text-sm">Protein Anchor</h2>
-                <p class="text-xs text-slate-500"><span id="protein-value" class="font-semibold text-slate-800">0</span> / <span id="protein-target-label">120</span> g</p>
+                <h2 class="font-semibold text-slate-900 dark:text-slate-100 text-sm">Protein Anchor</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400"><span id="protein-value" class="font-semibold text-slate-800 dark:text-slate-200">0</span> / <span id="protein-target-label">120</span> g</p>
               </div>
             </div>
-            <button id="btn-open-protein" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-xs font-semibold text-slate-700">
+            <button id="btn-open-protein" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200">
               List
             </button>
           </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3">
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
             <div id="protein-bar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
           <div class="grid grid-cols-3 gap-2">
-            <button data-protein-add="-10" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-600">-10g</button>
+            <button data-protein-add="-10" class="py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300">-10g</button>
             <button data-protein-add="20" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-xs font-semibold text-white shadow-sm">+20g</button>
             <button data-protein-add="30" class="py-2 rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 text-xs font-semibold text-white shadow-sm">+30g</button>
           </div>
         </div>
 
         <!-- 4. Reading Card -->
-        <div id="card-reading" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm transition-colors">
+        <div id="card-reading" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm transition-colors">
           <div class="flex items-center gap-3">
-            <button id="toggle-reading" class="w-7 h-7 rounded-lg border-2 border-slate-300 flex items-center justify-center shrink-0 transition-colors" aria-label="Toggle reading complete">
+            <button id="toggle-reading" class="w-7 h-7 rounded-lg border-2 border-slate-300 dark:border-slate-600 flex items-center justify-center shrink-0 transition-colors" aria-label="Toggle reading complete">
               <svg class="w-4 h-4 text-white hidden" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </button>
             <div>
-              <h2 class="font-semibold text-slate-900 text-sm">Reading (10 pages / 15 min)</h2>
-              <p class="text-xs text-slate-500">Any book or audiobook counts.</p>
+              <h2 class="font-semibold text-slate-900 dark:text-slate-100 text-sm">Reading (10 pages / 15 min)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Any book or audiobook counts.</p>
             </div>
           </div>
         </div>
 
         <!-- 5. Daily Check-in & Journal -->
-        <div id="card-journal" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div id="card-journal" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-slate-900 text-sm">Daily Check-in</h2>
+            <h2 class="font-semibold text-slate-900 dark:text-slate-100 text-sm">Daily Check-in</h2>
             <span id="save-indicator" class="text-[11px] font-medium text-slate-400">Auto-saved</span>
           </div>
 
           <!-- Energy 1-5 Pills -->
           <div>
-            <p class="text-xs text-slate-500 mb-1.5">Energy today</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-1.5">Energy today</p>
             <div class="grid grid-cols-5 gap-1.5" id="energy-pills">
-              <button data-energy="1" class="py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 transition-colors">1</button>
-              <button data-energy="2" class="py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 transition-colors">2</button>
-              <button data-energy="3" class="py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 transition-colors">3</button>
-              <button data-energy="4" class="py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 transition-colors">4</button>
-              <button data-energy="5" class="py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 transition-colors">5</button>
+              <button data-energy="1" class="py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors">1</button>
+              <button data-energy="2" class="py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors">2</button>
+              <button data-energy="3" class="py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors">3</button>
+              <button data-energy="4" class="py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors">4</button>
+              <button data-energy="5" class="py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 transition-colors">5</button>
             </div>
           </div>
 
@@ -192,7 +196,7 @@
             id="journal-note"
             rows="2"
             placeholder="One line: how did showing up feel today?"
-            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 resize-none"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-3 py-2.5 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 resize-none"
           ></textarea>
         </div>
 
@@ -201,30 +205,73 @@
       <!-- ==================== TAB 2: LIBRARY ==================== -->
       <section id="view-library" class="hidden space-y-3.5">
         <!-- Segmented Control -->
-        <div class="grid grid-cols-2 bg-slate-200/80 p-1 rounded-xl">
-          <button id="lib-tab-workouts" class="py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all">Workouts</button>
-          <button id="lib-tab-protein" class="py-2 rounded-lg text-xs font-semibold text-slate-600 transition-all">Protein Cheat Sheet</button>
+        <div class="grid grid-cols-2 bg-slate-200/80 dark:bg-slate-800 p-1 rounded-xl">
+          <button id="lib-tab-workouts" class="py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm transition-all">Workouts</button>
+          <button id="lib-tab-protein" class="py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition-all">Protein Cheat Sheet</button>
         </div>
 
         <!-- Workouts Panel -->
         <div id="lib-panel-workouts" class="space-y-3">
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="workout-filters">
-            <button data-filter="all" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0">All</button>
-            <button data-filter="outdoor" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Outdoor</button>
-            <button data-filter="indoor" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Indoor</button>
-            <button data-filter="low_energy" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Low-Energy</button>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 flex-1" id="workout-filters">
+              <button data-filter="all" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 dark:bg-emerald-600 text-white shrink-0">All</button>
+              <button data-filter="outdoor" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">Outdoor</button>
+              <button data-filter="indoor" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">Indoor</button>
+              <button data-filter="low_energy" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">Low-Energy</button>
+            </div>
+            <button id="btn-toggle-add-workout" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">+ Add</button>
           </div>
+
+          <!-- Inline Add Workout Form -->
+          <form id="form-add-workout" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5 shadow-sm">
+            <input id="new-w-title" type="text" required placeholder="Workout title (e.g. Kettlebell flow)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="new-w-category" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100">
+                <option value="outdoor">Outdoor</option>
+                <option value="indoor">Indoor</option>
+                <option value="low_energy">Low-Energy</option>
+              </select>
+              <input id="new-w-duration" type="text" required placeholder="Duration (e.g. 25 min)" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100" />
+            </div>
+            <textarea id="new-w-desc" rows="2" placeholder="Short description or moves..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100 resize-none"></textarea>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="btn-cancel-workout" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">Cancel</button>
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Save Workout</button>
+            </div>
+          </form>
+
           <div id="workouts-list" class="space-y-2.5"></div>
         </div>
 
         <!-- Protein Panel -->
         <div id="lib-panel-protein" class="hidden space-y-3">
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="protein-filters">
-            <button data-filter="all" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0">All</button>
-            <button data-filter="grab" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Grab & Go</button>
-            <button data-filter="quick" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Quick (5m)</button>
-            <button data-filter="cook" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Cook</button>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 flex-1" id="protein-filters">
+              <button data-filter="all" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 dark:bg-amber-600 text-white shrink-0">All</button>
+              <button data-filter="grab" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">Grab &amp; Go</button>
+              <button data-filter="quick" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">Quick (5m)</button>
+              <button data-filter="cook" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">Cook</button>
+            </div>
+            <button id="btn-toggle-add-protein" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white">+ Add</button>
           </div>
+
+          <!-- Inline Add Protein Form -->
+          <form id="form-add-protein" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5 shadow-sm">
+            <input id="new-p-name" type="text" required placeholder="Food or meal name" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="new-p-grams" type="number" min="1" required placeholder="Protein (g)" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100" />
+              <select id="new-p-effort" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-slate-100">
+                <option value="grab">Grab &amp; Go</option>
+                <option value="quick">Quick (5m)</option>
+                <option value="cook">Cook</option>
+              </select>
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="btn-cancel-protein" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">Cancel</button>
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-semibold">Save Item</button>
+            </div>
+          </form>
+
           <div id="protein-list" class="space-y-2"></div>
         </div>
       </section>
@@ -233,28 +280,28 @@
       <section id="view-log" class="hidden space-y-4">
         <!-- Stats Strip -->
         <div class="grid grid-cols-3 gap-2.5">
-          <div class="bg-white rounded-2xl border border-slate-200 p-3 text-center shadow-sm">
-            <p id="stat-done" class="text-xl font-bold text-emerald-600">0</p>
-            <p class="text-[11px] font-medium text-slate-500">Solid Days</p>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-center shadow-sm">
+            <p id="stat-done" class="text-xl font-bold text-emerald-600 dark:text-emerald-400">0</p>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Solid Days</p>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-3 text-center shadow-sm">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-center shadow-sm">
             <p id="stat-partial" class="text-xl font-bold text-amber-500">0</p>
-            <p class="text-[11px] font-medium text-slate-500">Partial Days</p>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Partial Days</p>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-3 text-center shadow-sm">
-            <p id="stat-total" class="text-xl font-bold text-slate-800">0/75</p>
-            <p class="text-[11px] font-medium text-slate-500">Showed Up</p>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 text-center shadow-sm">
+            <p id="stat-total" class="text-xl font-bold text-slate-800 dark:text-slate-100">0/75</p>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Showed Up</p>
           </div>
         </div>
 
         <!-- 75-Day Heatmap -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
           <div class="flex items-center justify-between mb-3">
-            <h2 class="font-semibold text-sm text-slate-900">75-Day Grid</h2>
-            <div class="flex items-center gap-2 text-[10px] font-medium text-slate-500">
+            <h2 id="heatmap-title" class="font-semibold text-sm text-slate-900 dark:text-slate-100">75-Day Grid</h2>
+            <div class="flex items-center gap-2 text-[10px] font-medium text-slate-500 dark:text-slate-400">
               <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>4-5/5</span>
               <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>1-3/5</span>
-              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200"></span>0/5</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700"></span>0/5</span>
             </div>
           </div>
           <div id="heatmap-grid" class="grid grid-cols-10 gap-1.5"></div>
@@ -271,24 +318,24 @@
       <!-- ==================== TAB 4: SETTINGS ==================== -->
       <section id="view-settings" class="hidden space-y-4">
         <!-- Goals & Anchor Card -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
-          <h2 class="font-semibold text-sm text-slate-900">Challenge &amp; Targets</h2>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+          <h2 class="font-semibold text-sm text-slate-900 dark:text-slate-100">Challenge &amp; Targets</h2>
 
           <!-- Day 1 Start Date -->
           <div class="flex items-center justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold text-slate-900">Day 1 Start Date</p>
-              <p class="text-[11px] text-slate-500">Anchors your day count &amp; 75-day grid</p>
+              <p class="text-xs font-semibold text-slate-900 dark:text-slate-100">Day 1 Start Date</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Anchors your day count &amp; grid</p>
             </div>
             <div class="flex items-center gap-1.5">
               <input
                 id="input-start-date"
                 type="date"
-                class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
+                class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
               />
               <button
                 id="btn-reset-start-today"
-                class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-[11px] font-semibold text-slate-700 shrink-0"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 shrink-0"
                 title="Set Day 1 to Today"
               >
                 Today
@@ -296,13 +343,32 @@
             </div>
           </div>
 
-          <hr class="border-slate-100" />
+          <hr class="border-slate-100 dark:border-slate-800" />
+
+          <!-- Challenge Length -->
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-slate-900 dark:text-slate-100">Challenge Length</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Total days (e.g. 30, 60, 75)</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input
+                id="input-total-days"
+                type="number"
+                min="7"
+                max="365"
+                step="1"
+                class="w-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 text-right focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
+              />
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 w-7">days</span>
+            </div>
+          </div>
 
           <!-- Water Target -->
           <div class="flex items-center justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold text-slate-900">Daily Water Target</p>
-              <p class="text-[11px] text-slate-500">In millilitres (e.g. 2500 = 2.5L)</p>
+              <p class="text-xs font-semibold text-slate-900 dark:text-slate-100">Daily Water Target</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">In millilitres (e.g. 2500 = 2.5L)</p>
             </div>
             <div class="flex items-center gap-1.5">
               <input
@@ -310,17 +376,17 @@
                 type="number"
                 min="500"
                 step="100"
-                class="w-24 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800 text-right focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500"
+                class="w-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 text-right focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500"
               />
-              <span class="text-xs font-medium text-slate-500 w-5">ml</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 w-7">ml</span>
             </div>
           </div>
 
           <!-- Protein Target -->
           <div class="flex items-center justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold text-slate-900">Daily Protein Target</p>
-              <p class="text-[11px] text-slate-500">Rough daily anchor in grams</p>
+              <p class="text-xs font-semibold text-slate-900 dark:text-slate-100">Daily Protein Target</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Rough daily anchor in grams</p>
             </div>
             <div class="flex items-center gap-1.5">
               <input
@@ -328,28 +394,28 @@
                 type="number"
                 min="20"
                 step="5"
-                class="w-24 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800 text-right focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
+                class="w-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 text-right focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
               />
-              <span class="text-xs font-medium text-slate-500 w-5">g</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400 w-7">g</span>
             </div>
           </div>
         </div>
 
         <!-- Backup & Restore Card -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
           <div>
-            <h2 class="font-semibold text-sm text-slate-900">Data Backup</h2>
-            <p class="text-[11px] text-slate-500 mt-0.5">Everything is saved locally on this device. Export a JSON file to back up or move to a new phone.</p>
+            <h2 class="font-semibold text-sm text-slate-900 dark:text-slate-100">Data Backup</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Everything is saved locally on this device. Export a JSON file to back up or move to a new phone.</p>
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <button
               id="btn-export-data"
-              class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white text-xs font-semibold shadow-sm"
+              class="py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 dark:hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm"
             >
               Export JSON
             </button>
             <label
-              class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 text-xs font-semibold text-center cursor-pointer"
+              class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold text-center cursor-pointer"
             >
               Import JSON
               <input id="input-import-data" type="file" accept="application/json,.json" class="hidden" />
@@ -362,21 +428,21 @@
   </div>
 
   <!-- Fixed Bottom Tab Bar -->
-  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200">
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800">
     <div class="w-full max-w-md mx-auto grid grid-cols-4 h-16">
-      <button data-nav="today" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-600">
+      <button data-nav="today" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-600 dark:text-emerald-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span class="text-[11px] font-semibold">Today</span>
       </button>
-      <button data-nav="library" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+      <button data-nav="library" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
         <span class="text-[11px] font-semibold">Library</span>
       </button>
-      <button data-nav="log" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+      <button data-nav="log" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-        <span class="text-[11px] font-semibold">75-Day Log</span>
+        <span id="nav-log-label" class="text-[11px] font-semibold">75-Day Log</span>
       </button>
-      <button data-nav="settings" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+      <button data-nav="settings" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         <span class="text-[11px] font-semibold">Settings</span>
       </button>
@@ -384,47 +450,43 @@
   </nav>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-medium shadow-lg toast-anim"></div>
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium shadow-lg toast-anim"></div>
 
   <script>
     // =========================================================
-    // 1. SEED DATA (Hardcoded for 2-Hour MVP)
+    // 1. DEFAULT SEED DATA
     // =========================================================
-    const WORKOUTS = [
-      { id: 'w_walk_30', title: '30-Min Brisk Walk', category: 'outdoor', duration: '30 min', desc: 'Step outside at a steady pace. Leave headphones on or notice your surroundings—daylight helps break the slump.' },
-      { id: 'w_walk_jog', title: 'Easy Walk / Jog Intervals', category: 'outdoor', duration: '25 min', desc: '5m warm-up walk, then 1m light jog / 2m walk × 5, finish with a 5m cool-down walk.' },
-      { id: 'w_park_loop', title: 'Local Park Loop', category: 'outdoor', duration: '30 min', desc: 'One full lap of your nearest park. Add 10 step-ups on a bench if you feel good halfway through.' },
-      { id: 'w_bw_basics', title: 'No-Gym Bodyweight Circuit', category: 'indoor', duration: '20 min', desc: '3 rounds: 10 squats, 8 push-ups (knees or wall is fine), 10 lunges total, 20s plank. Rest 90s between rounds.' },
-      { id: 'w_core_posture', title: 'Core & Posture Reset', category: 'indoor', duration: '15 min', desc: '3 rounds: 10 dead bugs, 10 glute bridges, 8 bird-dogs per side, 30s wall sit.' },
-      { id: 'w_mobility_flow', title: 'YouTube Yoga / Mobility Flow', category: 'indoor', duration: '20 min', desc: 'Put on a beginner mobility or yoga flow and just follow along on the floor.' },
-      { id: 'w_low_stretch', title: '15-Min Floor Stretch', category: 'low_energy', duration: '15 min', desc: 'Low-energy fallback: hip flexors, hamstrings, gentle spinal twist, child’s pose. Counts completely.' },
-      { id: 'w_low_walk', title: 'Slow 15-Min Reset Walk', category: 'low_energy', duration: '15 min', desc: 'Just get shoes on and walk around the block slowly. Zero intensity required—streak stays alive.' }
+    const DEFAULT_WORKOUTS = [
+      { id: 'w_walk_30', title: '30-Min Brisk Walk', category: 'outdoor', duration: '30 min', desc: 'Steady pace outside—podcast or music on. Best slump-breaker.' },
+      { id: 'w_walk_jog', title: 'Walk / Light Jog Intervals', category: 'outdoor', duration: '25 min', desc: '2 min brisk walk, 1 min easy jog x 8. Keep it conversational.' },
+      { id: 'w_bike_30', title: 'Easy Bike Ride', category: 'outdoor', duration: '30 min', desc: 'Flat loop around the park or neighbourhood at an enjoyable pace.' },
+      { id: 'w_bw_circuit', title: 'No-Gym Bodyweight Circuit', category: 'indoor', duration: '25 min', desc: '3 rounds: 10 squats, 8 push-ups (knees ok), 10 lunges, 30s plank.' },
+      { id: 'w_core_mob', title: 'Core & Mobility Flow', category: 'indoor', duration: '20 min', desc: 'Cat-cow, dead bugs, glute bridges, hip flexor stretches, child’s pose.' },
+      { id: 'w_youtube_yoga', title: 'Follow-Along Yoga Video', category: 'indoor', duration: '20-30 min', desc: 'Pick any beginner mobility or gentle yoga flow on YouTube.' },
+      { id: 'w_stretch_15', title: '15-Min Floor Stretch', category: 'low_energy', duration: '15 min', desc: 'Hamstrings, shoulders, spine twist, deep breathing. Counts on rough days.' },
+      { id: 'w_low_walk', title: 'Slow 15-Min Reset Walk', category: 'low_energy', duration: '15 min', desc: 'Just get shoes on and walk around the block slowly. Zero intensity required.' }
     ];
 
-    const PROTEIN_ITEMS = [
-      { id: 'p_shake', name: 'Protein shake (whey / plant)', proteinG: 25, effort: 'grab' },
-      { id: 'p_greek_yog', name: 'Greek yogurt pot (200g)', proteinG: 20, effort: 'grab' },
-      { id: 'p_cottage', name: 'Cottage cheese tub (half/full)', proteinG: 22, effort: 'grab' },
-      { id: 'p_protein_bar', name: 'Protein bar', proteinG: 20, effort: 'grab' },
-      { id: 'p_edamame', name: 'Salted edamame snack pack', proteinG: 14, effort: 'grab' },
-      { id: 'p_eggs_toast', name: '3 scrambled eggs on toast', proteinG: 24, effort: 'quick' },
-      { id: 'p_tuna', name: 'Tin of tuna + crackers / mayo', proteinG: 28, effort: 'quick' },
-      { id: 'p_chicken_wrap', name: 'Pre-cooked chicken wrap', proteinG: 30, effort: 'quick' },
-      { id: 'p_smoked_salmon', name: 'Smoked salmon bagel / toast', proteinG: 22, effort: 'quick' },
-      { id: 'p_chicken_rice', name: 'Chicken breast + rice & veg', proteinG: 40, effort: 'cook' },
-      { id: 'p_salmon_veg', name: 'Baked salmon fillet + greens', proteinG: 34, effort: 'cook' },
+    const DEFAULT_PROTEIN_ITEMS = [
+      { id: 'p_shake', name: 'Whey / plant protein shake', proteinG: 25, effort: 'grab' },
+      { id: 'p_yogurt', name: 'Greek yogurt pot (200g)', proteinG: 20, effort: 'grab' },
+      { id: 'p_cottage', name: 'Cottage cheese + berries', proteinG: 22, effort: 'grab' },
+      { id: 'p_milk', name: 'High-protein milk / shake bottle', proteinG: 25, effort: 'grab' },
+      { id: 'p_eggs', name: '3 scrambled eggs on toast', proteinG: 22, effort: 'quick' },
+      { id: 'p_tuna', name: 'Tuna mayo wrap or rice bowl', proteinG: 28, effort: 'quick' },
+      { id: 'p_chicken_wrap', name: 'Pre-cooked chicken wrap', proteinG: 32, effort: 'quick' },
+      { id: 'p_tofu', name: 'Crispy tofu & rice stir-fry', proteinG: 26, effort: 'cook' },
+      { id: 'p_salmon', name: 'Baked salmon & greens', proteinG: 34, effort: 'cook' },
       { id: 'p_chilli', name: 'Turkey / beef & bean chilli', proteinG: 38, effort: 'cook' }
     ];
 
     // =========================================================
-    // 2. STATE & LOCALSTORAGE
+    // 2. DATE HELPERS
     // =========================================================
-    const STORAGE_KEY = '75_steady_v1';
-
-    function toDateKey(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
+    function toDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
     }
 
@@ -433,25 +495,58 @@
       return new Date(y, m - 1, d);
     }
 
-    function addDays(dateKey, delta) {
-      const d = parseDateKey(dateKey);
-      d.setDate(d.getDate() + delta);
-      return toDateKey(d);
+    function addDays(key, delta) {
+      const dt = parseDateKey(key);
+      dt.setDate(dt.getDate() + delta);
+      return toDateKey(dt);
     }
 
     function daysBetween(startKey, endKey) {
-      const s = parseDateKey(startKey);
-      const e = parseDateKey(endKey);
-      return Math.round((e - s) / (1000 * 60 * 60 * 24));
+      const a = parseDateKey(startKey);
+      const b = parseDateKey(endKey);
+      return Math.round((b - a) / 86400000);
     }
 
     function prettyDate(key) {
-      return parseDateKey(key).toLocaleDateString('en-GB', {
-        weekday: 'short', day: 'numeric', month: 'short'
-      });
+      const dt = parseDateKey(key);
+      return dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
     }
 
     const TODAY_KEY = toDateKey(new Date());
+
+    // =========================================================
+    // 3. STATE, THEME & LOCALSTORAGE
+    // =========================================================
+    const STORAGE_KEY = '75_steady_v1';
+    const THEME_KEY = '75_steady_theme';
+
+    let activeDateKey = TODAY_KEY;
+    let activeTab = 'today';
+    let libSubTab = 'workouts';
+    let workoutFilter = 'all';
+    let proteinFilter = 'all';
+    let toastTimer = null;
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      if (sun && moon) {
+        sun.classList.toggle('hidden', !isDark);
+        moon.classList.toggle('hidden', isDark);
+      }
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved);
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(prefersDark ? 'dark' : 'light');
+      }
+    }
 
     function loadState() {
       const defaults = {
@@ -461,6 +556,8 @@
           proteinTargetG: 120,
           totalDays: 75
         },
+        workouts: [...DEFAULT_WORKOUTS],
+        proteinItems: [...DEFAULT_PROTEIN_ITEMS],
         logs: {}
       };
       try {
@@ -472,6 +569,8 @@
               ...defaults.config,
               ...(parsed.config || {})
             },
+            workouts: Array.isArray(parsed.workouts) ? parsed.workouts : [...DEFAULT_WORKOUTS],
+            proteinItems: Array.isArray(parsed.proteinItems) ? parsed.proteinItems : [...DEFAULT_PROTEIN_ITEMS],
             logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {}
           };
         }
@@ -481,37 +580,34 @@
       return defaults;
     }
 
+    let state = loadState();
+
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         const ind = document.getElementById('save-indicator');
-        ind.textContent = 'Saved';
-        ind.classList.remove('text-slate-400');
-        ind.classList.add('text-emerald-600');
-        clearTimeout(saveIndicatorTimer);
-        saveIndicatorTimer = setTimeout(() => {
-          ind.textContent = 'Auto-saved';
-          ind.classList.remove('text-emerald-600');
-          ind.classList.add('text-slate-400');
-        }, 1200);
+        if (ind) {
+          ind.textContent = 'Saved';
+          setTimeout(() => { ind.textContent = 'Auto-saved'; }, 900);
+        }
       } catch (e) {
         console.warn('Could not save localStorage:', e);
       }
     }
 
-    function getLog(dateKey) {
-      if (!state.logs[dateKey]) {
-        state.logs[dateKey] = {
+    function getLog(key) {
+      if (!state.logs[key]) {
+        state.logs[key] = {
           movementDone: false,
           workoutId: null,
           waterMl: 0,
           proteinG: 0,
           readingDone: false,
-          energy: null,
+          energy: 0,
           note: ''
         };
       }
-      return state.logs[dateKey];
+      return state.logs[key];
     }
 
     function countPillars(log) {
@@ -521,51 +617,45 @@
       if ((log.waterMl || 0) >= state.config.waterTargetMl) count++;
       if ((log.proteinG || 0) >= state.config.proteinTargetG) count++;
       if (log.readingDone) count++;
-      if ((log.note && log.note.trim().length > 0) || log.energy !== null) count++;
+      if ((log.note && log.note.trim().length > 0) || (log.energy && log.energy > 0)) count++;
       return count;
     }
 
-    let state = loadState();
-    let activeDateKey = TODAY_KEY;
-    let activeTab = 'today';
-    let workoutFilter = 'all';
-    let proteinFilter = 'all';
-    let saveIndicatorTimer = null;
-    let toastTimer = null;
-
-    // =========================================================
-    // 3. UI HELPERS
-    // =========================================================
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 1800);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
     }
 
+    // =========================================================
+    // 4. NAVIGATION HELPERS
+    // =========================================================
     function switchTab(tab) {
       activeTab = tab;
-      document.getElementById('view-today').classList.toggle('hidden', tab !== 'today');
-      document.getElementById('view-library').classList.toggle('hidden', tab !== 'library');
-      document.getElementById('view-log').classList.toggle('hidden', tab !== 'log');
-      document.getElementById('view-settings').classList.toggle('hidden', tab !== 'settings');
+      ['today', 'library', 'log', 'settings'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
       document.getElementById('header-progress-wrap').classList.toggle('hidden', tab !== 'today');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isCurrent = btn.dataset.nav === tab;
         btn.classList.toggle('text-emerald-600', isCurrent);
+        btn.classList.toggle('dark:text-emerald-400', isCurrent);
         btn.classList.toggle('text-slate-400', !isCurrent);
+        btn.classList.toggle('dark:text-slate-500', !isCurrent);
       });
 
+      if (tab === 'today') renderToday();
       if (tab === 'library') renderLibrary();
       if (tab === 'log') renderLogView();
       if (tab === 'settings') renderSettingsView();
-      if (tab === 'today') renderToday();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function setLibrarySubTab(sub) {
+    function switchLibSubTab(sub) {
+      libSubTab = sub;
       const isWorkouts = sub === 'workouts';
       document.getElementById('lib-panel-workouts').classList.toggle('hidden', !isWorkouts);
       document.getElementById('lib-panel-protein').classList.toggle('hidden', isWorkouts);
@@ -573,46 +663,48 @@
       const wBtn = document.getElementById('lib-tab-workouts');
       const pBtn = document.getElementById('lib-tab-protein');
       wBtn.className = isWorkouts
-        ? 'py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all'
-        : 'py-2 rounded-lg text-xs font-semibold text-slate-600 transition-all';
+        ? 'py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm transition-all'
+        : 'py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition-all';
       pBtn.className = !isWorkouts
-        ? 'py-2 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition-all'
-        : 'py-2 rounded-lg text-xs font-semibold text-slate-600 transition-all';
+        ? 'py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm transition-all'
+        : 'py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 transition-all';
     }
 
     // =========================================================
-    // 4. RENDER FUNCTIONS
+    // 5. RENDER FUNCTIONS
     // =========================================================
     function renderHeader() {
       const dayNum = daysBetween(state.config.startDate, activeDateKey) + 1;
       const clampedDay = Math.max(1, dayNum);
       document.getElementById('header-day-label').textContent = `Day ${clampedDay} of ${state.config.totalDays}`;
+      document.getElementById('nav-log-label').textContent = `${state.config.totalDays}-Day Log`;
+      document.getElementById('heatmap-title').textContent = `${state.config.totalDays}-Day Grid`;
       document.getElementById('header-date-pretty').textContent =
         activeDateKey === TODAY_KEY ? `Today · ${prettyDate(activeDateKey)}` : prettyDate(activeDateKey);
 
-      const log = state.logs[activeDateKey];
-      const doneCount = countPillars(log);
-      document.getElementById('header-pillar-count').textContent = `${doneCount} / 5 done`;
-      document.getElementById('header-progress-bar').style.width = `${(doneCount / 5) * 100}%`;
+      const log = getLog(activeDateKey);
+      const count = countPillars(log);
+      document.getElementById('header-pillar-count').textContent = `${count} / 5 done`;
+      document.getElementById('header-progress-bar').style.width = `${(count / 5) * 100}%`;
 
-      // Check two-day warning (yesterday empty & today empty)
-      const yesterdayKey = addDays(TODAY_KEY, -1);
-      const isPastStart = daysBetween(state.config.startDate, TODAY_KEY) >= 1;
-      const yCount = countPillars(state.logs[yesterdayKey]);
-      const tCount = countPillars(state.logs[TODAY_KEY]);
-      const showWarning = isPastStart && yCount === 0 && tCount === 0 && activeTab === 'today';
-      document.getElementById('gap-warning').classList.toggle('hidden', !showWarning);
+      // Gap warning: if activeDateKey is today, yesterday had 0 pillars, and today is still 0
+      const yesterdayKey = addDays(activeDateKey, -1);
+      const showGap = activeDateKey === TODAY_KEY
+        && daysBetween(state.config.startDate, TODAY_KEY) >= 1
+        && countPillars(state.logs[yesterdayKey]) === 0
+        && count === 0;
+      document.getElementById('gap-warning').classList.toggle('hidden', !showGap);
     }
 
-    function setCheckboxStyle(btnEl, checked) {
+    function setCheckVisual(btnEl, checked) {
       const svg = btnEl.querySelector('svg');
       if (checked) {
         btnEl.classList.add('bg-emerald-500', 'border-emerald-500');
-        btnEl.classList.remove('border-slate-300');
+        btnEl.classList.remove('border-slate-300', 'dark:border-slate-600');
         svg.classList.remove('hidden');
       } else {
         btnEl.classList.remove('bg-emerald-500', 'border-emerald-500');
-        btnEl.classList.add('border-slate-300');
+        btnEl.classList.add('border-slate-300', 'dark:border-slate-600');
         svg.classList.add('hidden');
       }
     }
@@ -622,38 +714,34 @@
       const log = getLog(activeDateKey);
 
       // Movement
-      setCheckboxStyle(document.getElementById('toggle-movement'), log.movementDone);
-      document.getElementById('card-movement').classList.toggle('border-emerald-300', log.movementDone);
+      setCheckVisual(document.getElementById('toggle-movement'), !!log.movementDone);
       const wBadge = document.getElementById('selected-workout-badge');
       if (log.workoutId) {
-        const w = WORKOUTS.find(item => item.id === log.workoutId);
+        const w = state.workouts.find(item => item.id === log.workoutId);
         if (w) {
           document.getElementById('selected-workout-name').textContent = `${w.title} (${w.duration})`;
           wBadge.classList.remove('hidden');
+        } else {
+          wBadge.classList.add('hidden');
         }
       } else {
         wBadge.classList.add('hidden');
       }
 
       // Water
-      const wTarget = state.config.waterTargetMl;
-      document.getElementById('water-value').textContent = log.waterMl;
-      document.getElementById('water-target-label').textContent = wTarget;
-      const wPct = Math.min(100, Math.round((log.waterMl / wTarget) * 100));
-      document.getElementById('water-bar').style.width = `${wPct}%`;
-      document.getElementById('card-water').classList.toggle('border-emerald-300', log.waterMl >= wTarget);
+      const water = log.waterMl || 0;
+      document.getElementById('water-value').textContent = water;
+      document.getElementById('water-target-label').textContent = state.config.waterTargetMl;
+      document.getElementById('water-bar').style.width = `${Math.min(100, (water / state.config.waterTargetMl) * 100)}%`;
 
       // Protein
-      const pTarget = state.config.proteinTargetG;
-      document.getElementById('protein-value').textContent = log.proteinG;
-      document.getElementById('protein-target-label').textContent = pTarget;
-      const pPct = Math.min(100, Math.round((log.proteinG / pTarget) * 100));
-      document.getElementById('protein-bar').style.width = `${pPct}%`;
-      document.getElementById('card-protein').classList.toggle('border-emerald-300', log.proteinG >= pTarget);
+      const protein = log.proteinG || 0;
+      document.getElementById('protein-value').textContent = protein;
+      document.getElementById('protein-target-label').textContent = state.config.proteinTargetG;
+      document.getElementById('protein-bar').style.width = `${Math.min(100, (protein / state.config.proteinTargetG) * 100)}%`;
 
       // Reading
-      setCheckboxStyle(document.getElementById('toggle-reading'), log.readingDone);
-      document.getElementById('card-reading').classList.toggle('border-emerald-300', log.readingDone);
+      setCheckVisual(document.getElementById('toggle-reading'), !!log.readingDone);
 
       // Energy pills
       document.querySelectorAll('#energy-pills button').forEach(btn => {
@@ -661,21 +749,18 @@
         const active = log.energy === val;
         btn.className = active
           ? 'py-2 rounded-xl border border-emerald-500 bg-emerald-500 text-xs font-semibold text-white shadow-sm transition-colors'
-          : 'py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors';
+          : 'py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors';
       });
 
-      // Journal note
-      const noteEl = document.getElementById('journal-note');
-      if (document.activeElement !== noteEl) {
-        noteEl.value = log.note || '';
-      }
+      // Note
+      document.getElementById('journal-note').value = log.note || '';
     }
 
     function categoryBadge(cat) {
       const map = {
-        outdoor: ['Outdoor', 'bg-emerald-50 text-emerald-700 border-emerald-200'],
-        indoor: ['Indoor', 'bg-indigo-50 text-indigo-700 border-indigo-200'],
-        low_energy: ['Low-Energy', 'bg-amber-50 text-amber-700 border-amber-200']
+        outdoor: ['Outdoor', 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'],
+        indoor: ['Indoor', 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'],
+        low_energy: ['Low-Energy', 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800']
       };
       const [label, cls] = map[cat] || ['Any', 'bg-slate-100 text-slate-600 border-slate-200'];
       return `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${cls}">${label}</span>`;
@@ -683,9 +768,9 @@
 
     function effortBadge(eff) {
       const map = {
-        grab: ['Grab & Go', 'bg-emerald-50 text-emerald-700'],
-        quick: ['Quick 5m', 'bg-sky-50 text-sky-700'],
-        cook: ['Cook', 'bg-slate-100 text-slate-600']
+        grab: ['Grab &amp; Go', 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'],
+        quick: ['Quick 5m', 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300'],
+        cook: ['Cook', 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300']
       };
       const [label, cls] = map[eff] || ['Any', 'bg-slate-100 text-slate-600'];
       return `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${cls}">${label}</span>`;
@@ -695,31 +780,36 @@
       // Workouts
       const wList = document.getElementById('workouts-list');
       const filteredW = workoutFilter === 'all'
-        ? WORKOUTS
-        : WORKOUTS.filter(w => w.category === workoutFilter);
+        ? state.workouts
+        : state.workouts.filter(w => w.category === workoutFilter);
 
       wList.innerHTML = filteredW.map(w => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <h3 class="font-semibold text-sm text-slate-900">${w.title}</h3>
+              <h3 class="font-semibold text-sm text-slate-900 dark:text-slate-100">${w.title}</h3>
               <div class="flex items-center gap-2 mt-1">
                 ${categoryBadge(w.category)}
-                <span class="text-xs text-slate-500 font-medium">${w.duration}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">${w.duration}</span>
               </div>
             </div>
-            <button data-log-workout="${w.id}" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold shadow-sm">
-              Log it
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-del-workout="${w.id}" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Delete workout">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"/></svg>
+              </button>
+              <button data-log-workout="${w.id}" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold shadow-sm">
+                Log it
+              </button>
+            </div>
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">${w.desc}</p>
+          ${w.desc ? `<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${w.desc}</p>` : ''}
         </div>
       `).join('');
 
       wList.querySelectorAll('[data-log-workout]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.logWorkout;
-          const w = WORKOUTS.find(item => item.id === id);
+          const w = state.workouts.find(item => item.id === id);
           const log = getLog(activeDateKey);
           log.movementDone = true;
           log.workoutId = id;
@@ -729,24 +819,39 @@
         });
       });
 
+      wList.querySelectorAll('[data-del-workout]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delWorkout;
+          state.workouts = state.workouts.filter(item => item.id !== id);
+          saveState();
+          renderLibrary();
+          showToast('Workout removed');
+        });
+      });
+
       // Protein
       const pList = document.getElementById('protein-list');
       const filteredP = proteinFilter === 'all'
-        ? PROTEIN_ITEMS
-        : PROTEIN_ITEMS.filter(p => p.effort === proteinFilter);
+        ? state.proteinItems
+        : state.proteinItems.filter(p => p.effort === proteinFilter);
 
       pList.innerHTML = filteredP.map(p => `
-        <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-sm flex items-center justify-between gap-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 px-4 py-3 shadow-sm flex items-center justify-between gap-3">
           <div>
-            <h3 class="font-semibold text-sm text-slate-900">${p.name}</h3>
+            <h3 class="font-semibold text-sm text-slate-900 dark:text-slate-100">${p.name}</h3>
             <div class="flex items-center gap-2 mt-1">
               ${effortBadge(p.effort)}
-              <span class="text-xs font-semibold text-amber-700">${p.proteinG}g protein</span>
+              <span class="text-xs font-semibold text-amber-700 dark:text-amber-400">${p.proteinG}g protein</span>
             </div>
           </div>
-          <button data-add-protein-item="${p.proteinG}" data-add-protein-name="${p.name}" class="shrink-0 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-xs font-semibold shadow-sm">
-            + Add ${p.proteinG}g
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button data-del-protein="${p.id}" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Delete protein item">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"/></svg>
+            </button>
+            <button data-add-protein-item="${p.proteinG}" data-add-protein-name="${p.name}" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-xs font-semibold shadow-sm">
+              + Add ${p.proteinG}g
+            </button>
+          </div>
         </div>
       `).join('');
 
@@ -761,6 +866,16 @@
           renderHeader();
         });
       });
+
+      pList.querySelectorAll('[data-del-protein]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delProtein;
+          state.proteinItems = state.proteinItems.filter(item => item.id !== id);
+          saveState();
+          renderLibrary();
+          showToast('Item removed');
+        });
+      });
     }
 
     function renderLogView() {
@@ -773,7 +888,7 @@
       for (let i = 0; i < state.config.totalDays; i++) {
         const key = addDays(state.config.startDate, i);
         const count = countPillars(state.logs[key]);
-        let bg = 'bg-slate-200 text-slate-500';
+        let bg = 'bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
         if (count >= 4) {
           bg = 'bg-emerald-500 text-white';
           solidDays++;
@@ -781,7 +896,7 @@
           bg = 'bg-amber-400 text-amber-950';
           partialDays++;
         }
-        const ring = key === activeDateKey ? 'ring-2 ring-slate-900 ring-offset-1' : '';
+        const ring = key === activeDateKey ? 'ring-2 ring-slate-900 dark:ring-slate-100 ring-offset-1 dark:ring-offset-slate-900' : '';
         cellsHtml += `
           <button data-jump-date="${key}" title="${prettyDate(key)} — ${count}/5" class="aspect-square rounded-md text-[10px] font-semibold flex items-center justify-center transition-transform active:scale-95 ${bg} ${ring}">
             ${i + 1}
@@ -790,6 +905,10 @@
       }
       grid.innerHTML = cellsHtml;
 
+      document.getElementById('stat-done').textContent = solidDays;
+      document.getElementById('stat-partial').textContent = partialDays;
+      document.getElementById('stat-total').textContent = `${solidDays + partialDays}/${state.config.totalDays}`;
+
       grid.querySelectorAll('[data-jump-date]').forEach(btn => {
         btn.addEventListener('click', () => {
           activeDateKey = btn.dataset.jumpDate;
@@ -797,30 +916,26 @@
         });
       });
 
-      document.getElementById('stat-done').textContent = solidDays;
-      document.getElementById('stat-partial').textContent = partialDays;
-      document.getElementById('stat-total').textContent = `${solidDays + partialDays}/${state.config.totalDays}`;
-
-      // Recent Notes Feed
+      // Recent notes feed
       const feed = document.getElementById('notes-feed');
       const entries = Object.entries(state.logs)
-        .filter(([, l]) => (l.note && l.note.trim()) || l.energy !== null)
+        .filter(([, l]) => (l.note && l.note.trim().length > 0) || l.energy > 0)
         .sort(([a], [b]) => b.localeCompare(a))
         .slice(0, 10);
 
       if (entries.length === 0) {
-        feed.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-4 text-center text-xs text-slate-400">No journal notes yet. Add a one-liner on the Today tab!</div>`;
+        feed.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-center text-xs text-slate-400">No journal notes yet. Add a one-liner on the Today tab!</div>`;
       } else {
         feed.innerHTML = entries.map(([key, l]) => {
-          const w = l.workoutId ? WORKOUTS.find(item => item.id === l.workoutId) : null;
+          const w = l.workoutId ? state.workouts.find(item => item.id === l.workoutId) : null;
           return `
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-1.5">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm space-y-1.5">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold text-slate-800">${prettyDate(key)}</span>
-                <span class="text-slate-500 font-medium">${l.energy ? `Energy ${l.energy}/5` : ''}</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-100">${prettyDate(key)}</span>
+                <span class="text-slate-500 dark:text-slate-400 font-medium">${l.energy ? `Energy ${l.energy}/5` : ''}</span>
               </div>
-              ${l.note ? `<p class="text-xs text-slate-600 leading-relaxed">${l.note}</p>` : ''}
-              ${w ? `<p class="text-[11px] font-medium text-emerald-700">Workout: ${w.title}</p>` : ''}
+              ${l.note ? `<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${l.note}</p>` : ''}
+              ${w ? `<p class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">Workout: ${w.title}</p>` : ''}
             </div>
           `;
         }).join('');
@@ -830,32 +945,42 @@
     function renderSettingsView() {
       renderHeader();
       document.getElementById('input-start-date').value = state.config.startDate;
+      document.getElementById('input-total-days').value = state.config.totalDays;
       document.getElementById('input-water-target').value = state.config.waterTargetMl;
       document.getElementById('input-protein-target').value = state.config.proteinTargetG;
     }
 
     // =========================================================
-    // 5. EVENT LISTENERS
+    // 6. EVENT LISTENERS
     // =========================================================
+    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.nav));
     });
 
-    // Date navigation
+    // Date switcher
     document.getElementById('btn-prev-day').addEventListener('click', () => {
       activeDateKey = addDays(activeDateKey, -1);
-      renderToday();
+      if (activeTab === 'today') renderToday();
+      else renderHeader();
     });
     document.getElementById('btn-next-day').addEventListener('click', () => {
       activeDateKey = addDays(activeDateKey, 1);
-      renderToday();
+      if (activeTab === 'today') renderToday();
+      else renderHeader();
     });
     document.getElementById('btn-today').addEventListener('click', () => {
       activeDateKey = TODAY_KEY;
-      renderToday();
+      if (activeTab === 'today') renderToday();
+      else renderHeader();
     });
 
-    // Movement toggle & quick jump to library
+    // Movement
     document.getElementById('toggle-movement').addEventListener('click', () => {
       const log = getLog(activeDateKey);
       log.movementDone = !log.movementDone;
@@ -869,11 +994,11 @@
       renderToday();
     });
     document.getElementById('btn-open-workouts').addEventListener('click', () => {
-      setLibrarySubTab('workouts');
+      switchLibSubTab('workouts');
       switchTab('library');
     });
 
-    // Water buttons
+    // Water
     document.getElementById('btn-water-plus').addEventListener('click', () => {
       const log = getLog(activeDateKey);
       log.waterMl = (log.waterMl || 0) + 500;
@@ -887,7 +1012,7 @@
       renderToday();
     });
 
-    // Protein buttons & jump to library
+    // Protein
     document.querySelectorAll('[data-protein-add]').forEach(btn => {
       btn.addEventListener('click', () => {
         const delta = Number(btn.dataset.proteinAdd);
@@ -898,11 +1023,11 @@
       });
     });
     document.getElementById('btn-open-protein').addEventListener('click', () => {
-      setLibrarySubTab('protein');
+      switchLibSubTab('protein');
       switchTab('library');
     });
 
-    // Reading toggle
+    // Reading
     document.getElementById('toggle-reading').addEventListener('click', () => {
       const log = getLog(activeDateKey);
       log.readingDone = !log.readingDone;
@@ -913,9 +1038,9 @@
     // Energy pills
     document.querySelectorAll('#energy-pills button').forEach(btn => {
       btn.addEventListener('click', () => {
-        const val = Number(btn.dataset.energy);
         const log = getLog(activeDateKey);
-        log.energy = log.energy === val ? null : val;
+        const val = Number(btn.dataset.energy);
+        log.energy = log.energy === val ? 0 : val;
         saveState();
         renderToday();
       });
@@ -930,8 +1055,8 @@
     });
 
     // Library sub-tabs
-    document.getElementById('lib-tab-workouts').addEventListener('click', () => setLibrarySubTab('workouts'));
-    document.getElementById('lib-tab-protein').addEventListener('click', () => setLibrarySubTab('protein'));
+    document.getElementById('lib-tab-workouts').addEventListener('click', () => switchLibSubTab('workouts'));
+    document.getElementById('lib-tab-protein').addEventListener('click', () => switchLibSubTab('protein'));
 
     // Library filter pills
     document.querySelectorAll('#workout-filters button').forEach(btn => {
@@ -939,8 +1064,8 @@
         workoutFilter = btn.dataset.filter;
         document.querySelectorAll('#workout-filters button').forEach(b => {
           b.className = b.dataset.filter === workoutFilter
-            ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
-            : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+            ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 dark:bg-emerald-600 text-white shrink-0'
+            : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0';
         });
         renderLibrary();
       });
@@ -950,14 +1075,50 @@
         proteinFilter = btn.dataset.filter;
         document.querySelectorAll('#protein-filters button').forEach(b => {
           b.className = b.dataset.filter === proteinFilter
-            ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
-            : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
+            ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 dark:bg-amber-600 text-white shrink-0'
+            : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0';
         });
         renderLibrary();
       });
     });
 
-    // Settings: Day 1 anchor, Water & Protein targets
+    // Library Add forms
+    const formAddWorkout = document.getElementById('form-add-workout');
+    document.getElementById('btn-toggle-add-workout').addEventListener('click', () => formAddWorkout.classList.toggle('hidden'));
+    document.getElementById('btn-cancel-workout').addEventListener('click', () => formAddWorkout.classList.add('hidden'));
+    formAddWorkout.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('new-w-title').value.trim();
+      const category = document.getElementById('new-w-category').value;
+      const duration = document.getElementById('new-w-duration').value.trim();
+      const desc = document.getElementById('new-w-desc').value.trim();
+      if (!title || !duration) return;
+      state.workouts.unshift({ id: 'w_' + Date.now(), title, category, duration, desc });
+      saveState();
+      formAddWorkout.reset();
+      formAddWorkout.classList.add('hidden');
+      renderLibrary();
+      showToast('Workout added');
+    });
+
+    const formAddProtein = document.getElementById('form-add-protein');
+    document.getElementById('btn-toggle-add-protein').addEventListener('click', () => formAddProtein.classList.toggle('hidden'));
+    document.getElementById('btn-cancel-protein').addEventListener('click', () => formAddProtein.classList.add('hidden'));
+    formAddProtein.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('new-p-name').value.trim();
+      const proteinG = parseInt(document.getElementById('new-p-grams').value, 10);
+      const effort = document.getElementById('new-p-effort').value;
+      if (!name || isNaN(proteinG) || proteinG < 1) return;
+      state.proteinItems.unshift({ id: 'p_' + Date.now(), name, proteinG, effort });
+      saveState();
+      formAddProtein.reset();
+      formAddProtein.classList.add('hidden');
+      renderLibrary();
+      showToast('Protein item added');
+    });
+
+    // Settings
     document.getElementById('input-start-date').addEventListener('change', (e) => {
       if (!e.target.value) return;
       state.config.startDate = e.target.value;
@@ -970,6 +1131,17 @@
       saveState();
       renderSettingsView();
       showToast('Day 1 reset to Today');
+    });
+    document.getElementById('input-total-days').addEventListener('change', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!isNaN(val) && val >= 7 && val <= 365) {
+        state.config.totalDays = val;
+        saveState();
+        renderHeader();
+        showToast(`Challenge length: ${val} days`);
+      } else {
+        e.target.value = state.config.totalDays;
+      }
     });
     document.getElementById('input-water-target').addEventListener('change', (e) => {
       const val = parseInt(e.target.value, 10);
@@ -994,47 +1166,52 @@
       }
     });
 
-    // Settings: JSON Export / Import
+    // Export / Import JSON
     document.getElementById('btn-export-data').addEventListener('click', () => {
-      try {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `75-steady-backup-${TODAY_KEY}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('Backup exported');
-      } catch (err) {
-        showToast('Export failed');
-      }
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `75-steady-backup-${TODAY_KEY}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup exported');
     });
+
     document.getElementById('input-import-data').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && parsed.config && parsed.logs) {
-            state = parsed;
-            saveState();
-            renderSettingsView();
-            showToast('Backup imported!');
-          } else {
-            showToast('Invalid backup file');
-          }
+          const imported = JSON.parse(reader.result);
+          if (!imported || typeof imported !== 'object') throw new Error('Invalid JSON');
+          state = {
+            config: {
+              startDate: imported.config?.startDate || TODAY_KEY,
+              waterTargetMl: imported.config?.waterTargetMl || 2500,
+              proteinTargetG: imported.config?.proteinTargetG || 120,
+              totalDays: imported.config?.totalDays || 75
+            },
+            workouts: Array.isArray(imported.workouts) ? imported.workouts : [...DEFAULT_WORKOUTS],
+            proteinItems: Array.isArray(imported.proteinItems) ? imported.proteinItems : [...DEFAULT_PROTEIN_ITEMS],
+            logs: imported.logs && typeof imported.logs === 'object' ? imported.logs : {}
+          };
+          saveState();
+          renderSettingsView();
+          showToast('Backup imported!');
         } catch (err) {
-          showToast('Could not read JSON file');
+          showToast('Invalid backup file');
         }
-        e.target.value = '';
       };
       reader.readAsText(file);
+      e.target.value = '';
     });
 
     // Initial render
+    initTheme();
     try {
       renderToday();
     } catch (err) {
