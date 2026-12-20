@@ -268,12 +268,102 @@
         </div>
       </section>
 
+      <!-- ==================== TAB 4: SETTINGS ==================== -->
+      <section id="view-settings" class="hidden space-y-4">
+        <!-- Goals & Anchor Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
+          <h2 class="font-semibold text-sm text-slate-900">Challenge &amp; Targets</h2>
+
+          <!-- Day 1 Start Date -->
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-slate-900">Day 1 Start Date</p>
+              <p class="text-[11px] text-slate-500">Anchors your day count &amp; 75-day grid</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input
+                id="input-start-date"
+                type="date"
+                class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500"
+              />
+              <button
+                id="btn-reset-start-today"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-[11px] font-semibold text-slate-700 shrink-0"
+                title="Set Day 1 to Today"
+              >
+                Today
+              </button>
+            </div>
+          </div>
+
+          <hr class="border-slate-100" />
+
+          <!-- Water Target -->
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-slate-900">Daily Water Target</p>
+              <p class="text-[11px] text-slate-500">In millilitres (e.g. 2500 = 2.5L)</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input
+                id="input-water-target"
+                type="number"
+                min="500"
+                step="100"
+                class="w-24 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800 text-right focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500"
+              />
+              <span class="text-xs font-medium text-slate-500 w-5">ml</span>
+            </div>
+          </div>
+
+          <!-- Protein Target -->
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-slate-900">Daily Protein Target</p>
+              <p class="text-[11px] text-slate-500">Rough daily anchor in grams</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input
+                id="input-protein-target"
+                type="number"
+                min="20"
+                step="5"
+                class="w-24 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800 text-right focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500"
+              />
+              <span class="text-xs font-medium text-slate-500 w-5">g</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backup & Restore Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div>
+            <h2 class="font-semibold text-sm text-slate-900">Data Backup</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Everything is saved locally on this device. Export a JSON file to back up or move to a new phone.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              id="btn-export-data"
+              class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white text-xs font-semibold shadow-sm"
+            >
+              Export JSON
+            </button>
+            <label
+              class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 text-xs font-semibold text-center cursor-pointer"
+            >
+              Import JSON
+              <input id="input-import-data" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
   <!-- Fixed Bottom Tab Bar -->
   <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200">
-    <div class="w-full max-w-md mx-auto grid grid-cols-3 h-16">
+    <div class="w-full max-w-md mx-auto grid grid-cols-4 h-16">
       <button data-nav="today" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-600">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span class="text-[11px] font-semibold">Today</span>
@@ -285,6 +375,10 @@
       <button data-nav="log" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
         <span class="text-[11px] font-semibold">75-Day Log</span>
+      </button>
+      <button data-nav="settings" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="text-[11px] font-semibold">Settings</span>
       </button>
     </div>
   </nav>
@@ -360,13 +454,7 @@
     const TODAY_KEY = toDateKey(new Date());
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {
-        console.warn('Could not read localStorage:', e);
-      }
-      return {
+      const defaults = {
         config: {
           startDate: TODAY_KEY,
           waterTargetMl: 2500,
@@ -375,6 +463,22 @@
         },
         logs: {}
       };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            config: {
+              ...defaults.config,
+              ...(parsed.config || {})
+            },
+            logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {}
+          };
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      return defaults;
     }
 
     function saveState() {
@@ -445,6 +549,7 @@
       document.getElementById('view-today').classList.toggle('hidden', tab !== 'today');
       document.getElementById('view-library').classList.toggle('hidden', tab !== 'library');
       document.getElementById('view-log').classList.toggle('hidden', tab !== 'log');
+      document.getElementById('view-settings').classList.toggle('hidden', tab !== 'settings');
       document.getElementById('header-progress-wrap').classList.toggle('hidden', tab !== 'today');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -455,6 +560,7 @@
 
       if (tab === 'library') renderLibrary();
       if (tab === 'log') renderLogView();
+      if (tab === 'settings') renderSettingsView();
       if (tab === 'today') renderToday();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -721,6 +827,13 @@
       }
     }
 
+    function renderSettingsView() {
+      renderHeader();
+      document.getElementById('input-start-date').value = state.config.startDate;
+      document.getElementById('input-water-target').value = state.config.waterTargetMl;
+      document.getElementById('input-protein-target').value = state.config.proteinTargetG;
+    }
+
     // =========================================================
     // 5. EVENT LISTENERS
     // =========================================================
@@ -800,8 +913,8 @@
     // Energy pills
     document.querySelectorAll('#energy-pills button').forEach(btn => {
       btn.addEventListener('click', () => {
-        const log = getLog(activeDateKey);
         const val = Number(btn.dataset.energy);
+        const log = getLog(activeDateKey);
         log.energy = log.energy === val ? null : val;
         saveState();
         renderToday();
@@ -820,25 +933,23 @@
     document.getElementById('lib-tab-workouts').addEventListener('click', () => setLibrarySubTab('workouts'));
     document.getElementById('lib-tab-protein').addEventListener('click', () => setLibrarySubTab('protein'));
 
-    // Workout filter pills
+    // Library filter pills
     document.querySelectorAll('#workout-filters button').forEach(btn => {
       btn.addEventListener('click', () => {
         workoutFilter = btn.dataset.filter;
         document.querySelectorAll('#workout-filters button').forEach(b => {
-          b.className = b === btn
+          b.className = b.dataset.filter === workoutFilter
             ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
             : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
         });
         renderLibrary();
       });
     });
-
-    // Protein filter pills
     document.querySelectorAll('#protein-filters button').forEach(btn => {
       btn.addEventListener('click', () => {
         proteinFilter = btn.dataset.filter;
         document.querySelectorAll('#protein-filters button').forEach(b => {
-          b.className = b === btn
+          b.className = b.dataset.filter === proteinFilter
             ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white shrink-0'
             : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
         });
@@ -846,8 +957,90 @@
       });
     });
 
+    // Settings: Day 1 anchor, Water & Protein targets
+    document.getElementById('input-start-date').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      state.config.startDate = e.target.value;
+      saveState();
+      renderSettingsView();
+      showToast(`Day 1 set to ${prettyDate(e.target.value)}`);
+    });
+    document.getElementById('btn-reset-start-today').addEventListener('click', () => {
+      state.config.startDate = TODAY_KEY;
+      saveState();
+      renderSettingsView();
+      showToast('Day 1 reset to Today');
+    });
+    document.getElementById('input-water-target').addEventListener('change', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!isNaN(val) && val >= 500) {
+        state.config.waterTargetMl = val;
+        saveState();
+        renderHeader();
+        showToast(`Water target: ${val} ml`);
+      } else {
+        e.target.value = state.config.waterTargetMl;
+      }
+    });
+    document.getElementById('input-protein-target').addEventListener('change', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (!isNaN(val) && val >= 20) {
+        state.config.proteinTargetG = val;
+        saveState();
+        renderHeader();
+        showToast(`Protein target: ${val} g`);
+      } else {
+        e.target.value = state.config.proteinTargetG;
+      }
+    });
+
+    // Settings: JSON Export / Import
+    document.getElementById('btn-export-data').addEventListener('click', () => {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `75-steady-backup-${TODAY_KEY}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported');
+      } catch (err) {
+        showToast('Export failed');
+      }
+    });
+    document.getElementById('input-import-data').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.config && parsed.logs) {
+            state = parsed;
+            saveState();
+            renderSettingsView();
+            showToast('Backup imported!');
+          } else {
+            showToast('Invalid backup file');
+          }
+        } catch (err) {
+          showToast('Could not read JSON file');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
     // Initial render
-    renderToday();
+    try {
+      renderToday();
+    } catch (err) {
+      console.error('Render error:', err);
+      showToast('Recovered from a state error');
+    }
   </script>
 </body>
 </html>
